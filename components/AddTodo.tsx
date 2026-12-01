@@ -1,17 +1,17 @@
-import { useState } from 'react'
-import { TextInput, View } from 'react-native'
+import { useState,  } from 'react'
+import { TextInput, View, Button } from 'react-native'
 import styles from '../styles'
 
-// App gives this component a function it calls when a new task is added
+
 interface AddTodoProps {
   addTodo: (text: string) => void
 }
 
 export default function AddTodo({ addTodo }: AddTodoProps) {
-  // The text currently typed in the input field
+
   const [input, setInput] = useState<string>('')
 
-  // Called when the user presses submit/enter on the keyboard
+  
   const submit = () => {
     if (!input.trim()) return // ignore empty or whitespace-only input
     addTodo(input.trim())     // pass the new task text up to App
@@ -19,7 +19,7 @@ export default function AddTodo({ addTodo }: AddTodoProps) {
   }
 
   return (
-    <View>
+    <View style={styles.addRow}>
       <TextInput
         style={styles.input}
         value={input}
@@ -27,6 +27,7 @@ export default function AddTodo({ addTodo }: AddTodoProps) {
         onChangeText={setInput}
         onSubmitEditing={submit}
       />
+      <Button title="Add" onPress={submit} />
     </View>
   )
 }

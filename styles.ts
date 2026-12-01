@@ -17,11 +17,17 @@ export default StyleSheet.create({
   },
   // Text input for new tasks
   input: {
+    flex: 1,
     borderWidth: 1,
     borderColor: '#c1c0c0',
     borderRadius: 8,
     padding: 10,
     margin: 8,
+  },
+    addRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 8,
   },
   // One task row (the whole row is pressable)
   row: {
@@ -32,15 +38,19 @@ export default StyleSheet.create({
     borderColor: '#c1c0c0',
     borderWidth: 1,
     borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   // Normal (not done) task text
   rowText: {
     color: '#000',
     fontSize: 16,
+    flex: 1,
   },
  
   // solid line through the text or atleast it supposed to be ,but it seems like its not working in expo 58 version
   rowTextDone: {
+    color: '#b3b2b2',
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
   },
